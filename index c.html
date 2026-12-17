@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carols by Candlelight</title>
+<meta name="claude:search" content="A static Christmas carols by candlelight lineup page. Each family group enters a private 4-digit code to see their group name, song, lyrics and performance slot. Dark festive design with pink and gold twinkling lights and falling snow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#1a0a24;--bg2:#2d0f35;--pink:#ff4fa3;--gold:#f6c453;--cream:#fff4e0;--muted:#d9b8cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{height:100%;color-scheme:dark}
+body{margin:0;min-height:100%;font-family:'Poppins',system-ui,sans-serif;color:var(--cream);
+background:radial-gradient(ellipse at 50% 0%,#4a1450 0%,var(--bg2) 35%,var(--bg1) 80%) fixed;overflow-x:hidden}
+.wire{position:fixed;top:0;left:0;right:0;height:70px;z-index:5;pointer-events:none}
+.wire svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:tw 2.4s ease-in-out infinite}
+.bulb.p{background:var(--pink);box-shadow:0 0 14px 5px rgba(255,79,163,.7)}
+.bulb.g{background:var(--gold);box-shadow:0 0 14px 5px rgba(246,196,83,.7)}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:110px 20px 60px;text-align:center}
+.script{font-family:'Great Vibes',cursive,serif;font-weight:400}
+h1{margin:0;font-size:clamp(3rem,13vw,4.6rem);line-height:1;background:linear-gradient(90deg,var(--gold),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,79,163,.45))}
+.sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--muted);margin:10px 0 30px}
+.candle{font-size:2.4rem;filter:drop-shadow(0 0 12px var(--gold));animation:fl 2s ease-in-out infinite}
+@keyframes fl{50%{transform:scale(1.08) rotate(-3deg)}}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.45);border-radius:22px;padding:26px 20px;backdrop-filter:blur(8px);box-shadow:0 0 40px rgba(255,79,163,.18),inset 0 0 30px rgba(246,196,83,.05)}
+.panel p{margin:0 0 18px;color:var(--muted);font-weight:300}
+.codes{display:flex;gap:10px;justify-content:center}
+.codes input{width:58px;height:70px;font:600 2rem 'Poppins',sans-serif;text-align:center;color:var(--gold);background:rgba(0,0,0,.35);border:2px solid rgba(255,79,163,.6);border-radius:14px;outline:none;transition:.2s}
+.codes input:focus{border-color:var(--gold);box-shadow:0 0 18px rgba(246,196,83,.6)}
+button{font:600 1rem 'Poppins',sans-serif;border:0;border-radius:999px;padding:14px 34px;margin-top:22px;cursor:pointer;color:#2a0b2e;background:linear-gradient(90deg,var(--gold),#ffd98a,var(--pink));box-shadow:0 0 22px rgba(255,79,163,.5)}
+button:active{transform:scale(.97)}
+#err{min-height:22px;margin-top:14px;color:#ff9ac9;font-size:.9rem}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#ov{position:fixed;inset:0;z-index:10;background:rgba(15,4,22,.82);display:none;overflow-y:auto;padding:90px 16px 40px}
+#ov.on{display:block}
+.card{max-width:520px;margin:0 auto;background:linear-gradient(160deg,#3b1242,#220a2b);border:1.5px solid var(--gold);border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 0 50px rgba(255,79,163,.4);animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.hi{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--muted);font-size:1.2rem}
+.card h2{margin:4px 0 6px;font-size:2.8rem;line-height:1.1;color:var(--gold);text-shadow:0 0 16px rgba(246,196,83,.5)}
+.fam{color:var(--pink);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.slot{margin:24px auto 6px;display:inline-block;padding:14px 26px;border-radius:18px;background:rgba(255,79,163,.14);border:1px solid var(--pink)}
+.slot b{display:block;font-size:2.4rem;color:var(--cream);line-height:1}
+.slot span{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}
+.dots i.me{background:var(--gold);box-shadow:0 0 12px 3px rgba(246,196,83,.8)}
+.dots i.done{background:var(--pink)}
+.note{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+.song{margin:26px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600}
+.song small{display:block;font:300 .8rem 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+.lyrics{white-space:pre-line;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.55;color:var(--cream);background:rgba(0,0,0,.28);border-radius:16px;padding:18px 14px;margin-top:12px;text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.meta span{font-size:.82rem;padding:7px 14px;border-radius:999px;border:1px solid rgba(246,196,83,.5);color:var(--gold)}
+.msg{font-style:italic;margin-top:18px;color:var(--muted)}
+.close{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none;margin-top:26px}
+footer{margin-top:34px;font-size:.8rem;color:var(--muted);opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wire" id="wire"><svg id="wsvg" preserveAspectRatio="none"></svg></div>
+<canvas id="snow"></canvas>
+
+<main>
+  <div class="candle">🕯️</div>
+  <h1 class="script">Carols by Candlelight</h1>
+  <div class="sub">Enter your family code to see your moment to shine</div>
+  <div class="panel" id="panel">
+    <p>Your 4-digit code</p>
+    <div class="codes" id="codes">
+      <input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 1" autocomplete="off">
+      <input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 2" autocomplete="off">
+      <input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 3" autocomplete="off">
+      <input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 4" autocomplete="off">
+    </div>
+    <button id="go">Reveal my performance ✨</button>
+    <div id="err" role="alert"></div>
+  </div>
+  <footer>Merry Christmas to every family 🎄</footer>
+</main>
+
+<div id="ov"><div class="card" id="card"></div></div>
+
+<script>
+// ---- Prebuilt "database": everything is baked into this page, nothing is fetched ----
+var TOTAL = 7;
+var LYRICS = {
+  gods: "God rest ye merry, gentlemen,\nlet nothing you dismay,\nRemember Christ our Saviour\nwas born on Christmas day,\nTo save us all from Satan’s power\nwhen we were gone astray;\n\nO tidings of comfort and joy,\ncomfort and joy,\nO tidings of comfort and joy.",
+  holy: "O holy night! The stars are brightly shining,\nIt is the night of the dear Saviour’s birth.\nLong lay the world in sin and error pining,\nTill he appeared and the soul felt its worth.\nA thrill of hope the weary world rejoices,\nFor yonder breaks a new and glorious morn.\n\nFall on your knees! O hear the angel voices!\nO night divine, O night when Christ was born;\nO night divine, O night, O night divine.",
+  jingle: "Dashing through the snow\nIn a one-horse open sleigh,\nO’er the fields we go,\nLaughing all the way.\nBells on bobtail ring,\nMaking spirits bright,\nWhat fun it is to ride and sing\nA sleighing song tonight!\n\nJingle bells, jingle bells,\nJingle all the way!\nOh! what fun it is to ride\nIn a one-horse open sleigh!",
+  silent: "Silent night, holy night!\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.\n\nSilent night, holy night!\nShepherds quake at the sight;\nGlories stream from heaven afar,\nHeavenly hosts sing Alleluia;\nChrist the Saviour is born!\nChrist the Saviour is born!",
+  rock: "NOTE"
+};
+// order = performance slot (1 = first). The last group in the RSVP list performs first.
+var GROUPS = [
+ {code:"6029",order:1,group:"The Allenby Starlights",who:"Samantha (Menda)",song:"Jingle Bells",ly:"jingle",adults:5,kids:1,bring:"Pies and Samoosas"},
+ {code:"9172",order:2,group:"4 Grange Avenue",who:"Nina",song:"Jingle Bells",ly:"jingle",adults:3,kids:0,bring:"Snacks and drinks"},
+ {code:"3548",order:3,group:"The Meyers",who:"Chandre",song:null,ly:null,adults:2,kids:0,bring:"Juice"},
+ {code:"1966",order:4,group:"Snyders Family",who:"Leslie Ann",song:"O Holy Night",ly:"holy",adults:6,kids:2,bring:"Mince pies and juice"},
+ {code:"7305",order:5,group:"Strandfontein",who:null,song:"God Rest Ye Merry, Gentlemen",ly:"gods",adults:null,kids:null,bring:null,notes:"Singing a cappella"},
+ {code:"4821",order:6,group:"Holiday Spice Girls ✌️",who:"Desitarata",song:"Rockin’ Around the Christmas Tree",ly:"rock",adults:3,kids:1,bring:"Something sweet",msg:"Come on, let’s rock ’n’ roll! 💃"},
+ {code:"5513",order:7,group:"Fir Grove Family",who:null,song:"Silent Night",ly:"silent",adults:null,kids:null,bring:null}
+];
+var ORD=["1st","2nd","3rd","4th","5th","6th","7th"];
+
+// ---- Twinkling lights ----
+(function(){
+  var w=document.getElementById('wire'),svg=document.getElementById('wsvg');
+  function build(){
+    w.querySelectorAll('.bulb').forEach(function(b){b.remove()});
+    var W=innerWidth,n=Math.floor(W/34),pts=[];
+    var d='M0,8';
+    for(var i=0;i<=n;i++){
+      var x=i*(W/n),y=8+Math.abs(Math.sin(i*Math.PI/2))*0+ (i%2?22:8);
+      pts.push([x,y]);
+    }
+    svg.setAttribute('viewBox','0 0 '+W+' 70');
+    var p='M'+pts.map(function(a){return a[0]+','+(a[1]-4)}).join(' L');
+    svg.innerHTML='<path d="'+p+'" fill="none" stroke="#7a5a2a" stroke-width="2"/>';
+    pts.forEach(function(a,i){
+      var b=document.createElement('div');
+      b.className='bulb '+(i%2?'g':'p');
+      b.style.left=(a[0]-6)+'px';b.style.top=a[1]+'px';
+      b.style.animationDelay=(i%5)*0.4+'s';
+      w.appendChild(b);
+    });
+  }
+  build();addEventListener('resize',build);
+})();
+
+// ---- Snow ----
+(function(){
+  var c=document.getElementById('snow'),x=c.getContext('2d'),f=[];
+  function size(){c.width=innerWidth;c.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var i=0;i<70;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.8,s:Math.random()*.7+.3,d:Math.random()*6});
+  function t(){
+    x.clearRect(0,0,c.width,c.height);
+    f.forEach(function(s,i){
+      s.y+=s.s;s.d+=.01;s.x+=Math.sin(s.d)*.4;
+      if(s.y>c.height){s.y=-5;s.x=Math.random()*c.width}
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);
+      x.fillStyle=i%5==0?'rgba(255,200,230,.85)':'rgba(255,255,255,.75)';x.fill();
+    });
+    requestAnimationFrame(t);
+  }
+  t();
+})();
+
+// ---- Code entry ----
+var ins=[].slice.call(document.querySelectorAll('#codes input')),err=document.getElementById('err');
+ins.forEach(function(el,i){
+  el.addEventListener('input',function(){
+    el.value=el.value.replace(/\D/g,'').slice(0,1);
+    if(el.value&&i<3)ins[i+1].focus();
+    if(ins.every(function(a){return a.value}))submit();
+  });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Backspace'&&!el.value&&i>0)ins[i-1].focus();
+    if(e.key==='Enter')submit();
+  });
+  el.addEventListener('paste',function(e){
+    var t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);
+    if(!t)return;e.preventDefault();
+    t.split('').forEach(function(ch,k){ins[k].value=ch});
+    if(t.length==4)submit();
+  });
+});
+document.getElementById('go').onclick=submit;
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function submit(){
+  var code=ins.map(function(a){return a.value}).join('');
+  var g=GROUPS.filter(function(a){return a.code===code})[0];
+  if(!g){
+    err.textContent=code.length<4?'Please enter all 4 digits.':'Hmm, that code isn’t on our list. Check with your host.';
+    var p=document.getElementById('codes');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
+    return;
+  }
+  err.textContent='';show(g);
+}
+
+function show(g){
+  var dots='';
+  for(var i=1;i<=TOTAL;i++)dots+='<i class="'+(i==g.order?'me':(i<g.order?'done':''))+'"></i>';
+  var ly;
+  if(!g.song){ly='<p class="note" style="margin-top:22px">Your song hasn’t been chosen yet. Let your host know and we’ll add it.</p>';}
+  else if(g.ly==='rock'){ly='<div class="lyrics" style="font-size:1rem">This song is still under copyright, so we can’t print the lyrics here. Bring your own lyric sheet or sing it from your phone. 🎶</div>';}
+  else{ly='<div class="lyrics">'+esc(LYRICS[g.ly])+'</div>';}
+  var meta='';
+  if(g.adults!==null)meta+='<span>👥 '+g.adults+' adults'+(g.kids?' · '+g.kids+' kid'+(g.kids>1?'s':''):'')+'</span>';
+  if(g.bring)meta+='<span>🍽️ '+esc(g.bring)+'</span>';
+  if(g.notes)meta+='<span>🎤 '+esc(g.notes)+'</span>';
+  document.getElementById('card').innerHTML=
+   '<div class="hi">'+(g.who?'Welcome, '+esc(g.who)+' & family':'Welcome')+'</div>'+
+   '<h2 class="script">'+esc(g.group)+'</h2>'+
+   '<div class="fam">Carols by Candlelight</div>'+
+   '<div class="slot"><span>You perform</span><b>'+ORD[g.order-1]+'</b><span>of '+TOTAL+' groups</span></div>'+
+   '<div class="dots">'+dots+'</div>'+
+   '<p class="note">'+(g.order==1?'You open the show! 🌟':(g.order==TOTAL?'You close the show with a bang! 🎆':(TOTAL-g.order)+' group'+(TOTAL-g.order>1?'s':'')+' after you'))+'</p>'+
+   '<div class="song"><small>Your song</small>'+(g.song?esc(g.song):'To be confirmed')+'</div>'+ly+
+   '<div class="meta">'+meta+'</div>'+
+   (g.msg?'<div class="msg">“'+esc(g.msg)+'”</div>':'')+
+   '<button class="close" id="cl">Close</button>';
+  document.getElementById('ov').classList.add('on');
+  document.getElementById('ov').scrollTop=0;
+  document.getElementById('cl').onclick=function(){
+    document.getElementById('ov').classList.remove('on');
+    ins.forEach(function(a){a.value=''});ins[0].focus();
+  };
+}
+</script>
+</body>
+</html>
